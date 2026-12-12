@@ -139,6 +139,33 @@ code{font-family:var(--mono);font-size:15px;background:var(--rule2);padding:2px 
 <div class="answer"><p><strong>Yes. Covered calls are generally available in approved Canadian RRSP brokerage accounts.</strong> The underlying shares cover the delivery obligation. Your broker must permit the strategy.</p><p>The RRSP has a distinct business-income calculation under paragraph 146(4)(b) of the Income Tax Act. This is not blanket immunity for all option-writing activities.</p></div>
 <h2>RRSP versus TFSA: business income</h2><p>Paragraph 146(4)(b) excludes business income from qualified investments and their disposition when calculating taxable RRSP business income. The TFSA rule in subsection 146.2(6) has no equivalent exclusion. The CRA explains the distinction in folio paragraph 1.89.</p><p>In the Fareed Ahamed TFSA case (2023 TCC 17; upheld in 2024 FCA 108), the courts declined to extend the RRSP treatment to the TFSA. Do not infer from that ruling that every option-writing premium is exempt within an RRSP; the character of the income and the qualified-investment rules still matter.</p>
 <h2>What does a covered call involve?</h2><p>The account owns the shares and sells a call against them. Assignment can require selling the shares at the strike price. The premium offsets only a limited amount of downside, and the call limits upside. Contract specifications, fees and corporate actions can affect outcomes.</p>
+<section id="covered-call-calculator" aria-labelledby="cc-title">
+<h2 id="cc-title">Free covered call profit and loss calculator</h2>
+<p>Explore the combined share and short-call payoff at expiry using hypothetical prices. Enter prices and premium per share in the same currency. Assumes 100 shares per standard contract, all shares covered, no early assignment, fees, dividends, taxes or currency conversion.</p>
+<form id="cc-form" class="answer">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:16px">
+<label for="cc-cost" style="font-size:14px">Share cost per share<input id="cc-cost" type="number" value="50" min="0.01" step="0.01" max="1000000" required style="display:block;width:100%;margin-top:5px;padding:9px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px"></label><label for="cc-strike" style="font-size:14px">Call strike<input id="cc-strike" type="number" value="55" min="0.01" step="0.01" max="1000000" required style="display:block;width:100%;margin-top:5px;padding:9px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px"></label><label for="cc-premium" style="font-size:14px">Premium per share<input id="cc-premium" type="number" value="2" min="0" step="0.01" max="1000000" required style="display:block;width:100%;margin-top:5px;padding:9px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px"></label><label for="cc-expiry" style="font-size:14px">Share price at expiry<input id="cc-expiry" type="number" value="48" min="0" step="0.01" max="1000000" required style="display:block;width:100%;margin-top:5px;padding:9px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px"></label><label for="cc-contracts" style="font-size:14px">Standard contracts<input id="cc-contracts" type="number" value="1" min="1" step="1" max="10000" required style="display:block;width:100%;margin-top:5px;padding:9px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px"></label>
+</div><button type="submit" style="margin-top:20px;padding:10px 18px;border:0;border-radius:6px;background:var(--live);color:var(--paper);font-weight:600;cursor:pointer">Calculate payoff</button>
+<div id="cc-result" role="status" aria-live="polite" style="margin-top:18px;white-space:pre-line;color:var(--ink)"></div>
+<noscript><p>JavaScript is required for the interactive calculator. Profit at expiry = shares × (min(expiry price, strike) − share cost + premium).</p></noscript>
+</form><p>Break-even is share cost minus premium, provided that price is attainable at or below the strike. Maximum profit occurs at or above the strike; maximum loss, if any, occurs when the shares become worthless. A covered call retains significant share-price risk. These are educational payoff calculations, not recommendations or forecasts.</p>
+<script>
+(function(){
+  "use strict";
+  var form=document.getElementById("cc-form"), result=document.getElementById("cc-result");
+  function compute(event){
+    if(event)event.preventDefault();
+    if(!form.checkValidity()){result.textContent="Enter valid values in all fields.";return;}
+    var v=["cost","strike","premium","expiry","contracts"].map(function(k){return document.getElementById("cc-"+k).valueAsNumber;});
+    if(!v.every(Number.isFinite)){result.textContent="Enter valid numbers.";return;}
+    var c=v[0],k=v[1],p=v[2],s=v[3],n=100*v[4];
+    var pnl=n*(Math.min(s,k)-c+p), maximum=n*(k-c+p), worst=n*(p-c), be=c-p;
+    function fmt(x){return x.toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});}
+    result.textContent=["Combined profit / loss at expiry: "+fmt(pnl),"Premium received: "+fmt(n*p),"Maximum profit / loss at strike or above: "+fmt(maximum),"Worst-case profit / loss at zero share price: "+fmt(worst),"Break-even share price: "+(be>=0&&be<=k?fmt(be):"No zero-payoff share price within the modeled range")].join("\n");
+  }
+  form.addEventListener("submit",compute);compute();
+})();
+</script></section>
 <h2>Options strategies in an RRSP</h2><div style="overflow-x:auto"><table><thead><tr><th>Strategy</th><th>Typical availability</th></tr></thead><tbody><tr><td>Covered calls</td><td>Generally available with approval</td></tr><tr><td>Long calls and puts, protective puts</td><td>Generally available with approval</td></tr><tr><td>Cash-secured puts</td><td>Available at some brokers; tax treatment depends on facts</td></tr><tr><td>Spreads and uncovered writing</td><td>Generally restricted by registered-account broker policy</td></tr></tbody></table></div>
 <h2>Canadian brokers supporting covered calls</h2><div style="overflow-x:auto"><table><thead><tr><th>Broker (official policy)</th><th>Covered calls</th><th>Cash-secured puts</th></tr></thead><tbody>
 <tr><td><a href="https://help.wealthsimple.com/hc/en-ca/articles/9606205720987-Enable-options-trading-in-your-investing-account">Wealthsimple</a></td><td>Supported</td><td>Supported in eligible registered accounts</td></tr>
