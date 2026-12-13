@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://wealthorbit.ca/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wealthorbit.ca/course/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://wealthorbit.ca/course/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://wealthorbit.ca/course/day-01.html</loc></url>
   <url><loc>https://wealthorbit.ca/growth/</loc></url>
   <url><loc>https://wealthorbit.ca/volatility/</loc></url>
   <url><loc>https://wealthorbit.ca/idea-intelligence/</loc></url>
   <url><loc>https://wealthorbit.ca/markets/</loc></url>
-  <url><loc>https://wealthorbit.ca/insurance/</loc></url>
-  <url><loc>https://wealthorbit.ca/about/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://wealthorbit.ca/insurance/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://wealthorbit.ca/about/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://wealthorbit.ca/disclosures/</loc></url>
   <url><loc>https://wealthorbit.ca/learn/tfsa-options-canada/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://wealthorbit.ca/learn/options-tax-canada/</loc><lastmod>2026-12-11</lastmod></url>
@@ -26,4 +26,8 @@
   <url><loc>https://wealthorbit.ca/learn/dividend-income-calculator/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://wealthorbit.ca/learn/investment-fee-calculator/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://wealthorbit.ca/learn/mortgage-down-payment-calculator/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://wealthorbit.ca/learn/bull-call-spread-calculator/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://wealthorbit.ca/learn/options-position-size-calculator/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://wealthorbit.ca/learn/life-insurance-needs-calculator/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://wealthorbit.ca/learn/disability-income-gap-calculator/</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
