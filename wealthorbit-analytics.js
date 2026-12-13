@@ -30,11 +30,19 @@
   if(preference()==="allow")start();
   document.addEventListener("click",function(event){
     if(preference()!=="allow"||!started||window["ga-disable-"+id]||!window.gtag)return;
-    var link=event.target&&event.target.closest?event.target.closest("a[data-wo-cta]"):null;
+    var link=event.target&&event.target.closest?event.target.closest("a[href]"):null;
     if(!link)return;
-    var action=link.getAttribute("data-wo-cta");
-    if(["free_lesson","course","course_inquiry","insurance","insurance_inquiry"].indexOf(action)<0)return;
-    window.gtag("event","wealthorbit_service_click",{service_action:action,page_location:location.origin+location.pathname});
+    var action=link.getAttribute("data-wo-cta")||"";
+    var href=(link.getAttribute("href")||"").trim();
+    var method=/^tel:\+?16473549898$/i.test(href)?"phone":/^mailto:wealthorbit9@gmail\.com(?:\?|$)/i.test(href)?"email":"";
+    var page=location.origin+location.pathname;
+    if(["free_lesson","course","course_inquiry","insurance","insurance_inquiry"].indexOf(action)>=0){
+      window.gtag("event","wealthorbit_service_click",{service_action:action,page_location:page});
+    }
+    if(method){
+      var area=action==="course_inquiry"||location.pathname.indexOf("/course/")===0?"course":action==="insurance_inquiry"||location.pathname.indexOf("/insurance/")===0?"insurance":"general";
+      window.gtag("event","wealthorbit_inquiry_click",{contact_method:method,service_area:area,page_location:page});
+    }
   });
   function mount(){
     var root=document.createElement("div");
