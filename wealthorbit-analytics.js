@@ -28,6 +28,14 @@
     });
   }
   if(preference()==="allow")start();
+  document.addEventListener("click",function(event){
+    if(preference()!=="allow"||!started||window["ga-disable-"+id]||!window.gtag)return;
+    var link=event.target&&event.target.closest?event.target.closest("a[data-wo-cta]"):null;
+    if(!link)return;
+    var action=link.getAttribute("data-wo-cta");
+    if(["free_lesson","course","course_inquiry","insurance","insurance_inquiry"].indexOf(action)<0)return;
+    window.gtag("event","wealthorbit_service_click",{service_action:action,page_location:location.origin+location.pathname});
+  });
   function mount(){
     var root=document.createElement("div");
     root.style.cssText="position:fixed;bottom:12px;right:12px;z-index:10000;max-width:calc(100% - 24px);font:14px/1.45 system-ui,sans-serif;color:#e8eaed";
